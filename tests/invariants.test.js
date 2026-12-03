@@ -40,6 +40,8 @@ import { icon } from "../ui.js";
 import { basculerEffet, chipHtml, delaverPastilles, editorToHtml } from "../editor.js";
 import { VERSION } from "../version.js";
 import { SEUIL_RECHERCHE, filtrerOptions, plier } from "../select-recherche.js";
+import { anonymiserDocument, decisionAnonymisable } from "../anonymat.js";
+import { FORMAT_COURRIER, FORMAT_DECISION, NATURE_INTERLOCUTOIRE } from "../schema.js";
 
 /* ------------------------------------------------------------------ */
 /* § 8.10 — Une date se saisit librement et ne se perd jamais          */
@@ -928,4 +930,63 @@ test("file d'attente : vide et image vide ne font rien", () => {
   const { rejouables } = classerReprises(
     [{ type: "update", table: "Types_Trames", id: 2, patch: { Feuille_de_style: "" }, old: { Feuille_de_style: "" } }], db);
   assertEgal(1, rejouables.length, "une chaîne vide restée vide est intacte");
+});
+
+
+/* ------------------------------------------------------------------ */
+/* § 8.28 — L'export anonymisé d'une décision                          */
+/* ------------------------------------------------------------------ */
+
+/** Une base minimale : une affaire, son mis en cause, une victime, une
+ *  décision interlocutoire et le document qui la rédige. */
+function dbAnonymat() {
+  return {
+    Types_Trames: [
+      { id: 1, Categorie: FORMAT_DECISION },
+      { id: 2, Categorie: FORMAT_COURRIER },
+    ],
+    Trames: [{ id: 10, Type: 1, Decision_definitive: false }],
+    Affaires: [{ id: 7, Section: 1, Mis_en_cause: 3 }],
+    Personnes: [
+      { id: 3, Prenom: "Karim", Nom: "BENSAID" },
+      { id: 4, Prenom: "Léa", Nom: "MARTIN" },
+    ],
+    Implications: [{ id: 1, Affaire: 7, Personne: 4, Role: "Victime" }],
+    Decisions: [{ id: 20, Affaire: 7, Nature: NATURE_INTERLOCUTOIRE }],
+  };
+}
+
+test("anonymat : une décision interlocutoire s'anonymise aussi", () => {
+  const db = dbAnonymat();
+  const doc = { id: 5, Template: 10, Decision_liee: 20, Affaire: 7 };
+  const decision = decisionAnonymisable(db, doc);
+  assert(decision, "la décision interlocutoire est anonymisable");
+  assertEgal(20, decision.id, "c'est bien la décision liée au document");
+  const rendu = "<p>M. Karim BENSAID comparaît ; Léa MARTIN a déposé plainte.</p>";
+  const anonyme = anonymiserDocument(db, doc, rendu);
+  assert(anonyme, "le document rendu s'anonymise");
+  assertNonContient(anonyme.html, "BENSAID", "le nom du mis en cause disparaît");
+  assertNonContient(anonyme.html, "MARTIN", "le nom de la victime disparaît");
+  assertNonContient(anonyme.html, "Karim", "le prénom du mis en cause disparaît");
+  assertNonContient(anonyme.html, "Léa", "le prénom de la victime disparaît");
+  assertContient(anonyme.html, "A. B.", "la première personne devient A. B.");
+  assertContient(anonyme.html, "B. C.", "la seconde devient B. C.");
+  assertEgal(2, anonyme.labels.size, "une étiquette par personne");
+});
+
+test("anonymat : un document d'un autre format ne s'anonymise pas", () => {
+  const db = dbAnonymat();
+  db.Trames = [{ id: 11, Type: 2, Decision_definitive: false }];
+  const doc = { id: 6, Template: 11, Decision_liee: 20, Affaire: 7 };
+  assertEgal(null, decisionAnonymisable(db, doc), "un courrier n'est pas une décision");
+  assertEgal(null, anonymiserDocument(db, doc, "<p>Karim BENSAID</p>"), "rien à anonymiser");
+});
+
+test("anonymat : le document rendu, non le texte saisi, est la seule chose touchée", () => {
+  const db = dbAnonymat();
+  const doc = { id: 5, Template: 10, Decision_liee: 20, Affaire: 7 };
+  const rendu = "<p>Karim BENSAID est entendu.</p>";
+  anonymiserDocument(db, doc, rendu);
+  assertContient(rendu, "Karim BENSAID", "le texte passé en entrée est inchangé");
+  assertEgal("Karim BENSAID", db.Personnes.find((x) => x.id === 3).Prenom + " " + db.Personnes.find((x) => x.id === 3).Nom, "la base n'est pas écrite");
 });

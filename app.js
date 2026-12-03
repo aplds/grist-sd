@@ -1626,7 +1626,7 @@ function documentExportMeta(doc, { anonyme = false } = {}) {
     value("Affaires", affaire, "Numero"),
     anonyme ? "" : value("Affaires", affaire, "Nom_complet"),
   ].filter(Boolean);
-  const suffixe = anonyme ? " - anonyme" : "";
+  const suffixe = anonyme ? " - anonymisé" : "";
   return {
     title: parts.slice(0, 2).join(" — ") || "Document",
     filename: `${parts.join(" - ") || "document"} ${doc.Date || todayIso()}${suffixe}`,
@@ -1694,7 +1694,7 @@ function exportTarget(el) {
   // `preview: false` : ni la mise à l'échelle de l'aperçu ni son script n'ont
   // leur place dans un fichier exporté (voir `computeDocumentParts`).
   const { html } = computeDocumentParts(store.db, doc, { preview: false });
-  // La version anonyme d'une décision définitive, quand la case de la barre
+  // La version anonymisée d'une décision, quand la case de la barre
   // d'export est cochée : les personnes du dossier y sont désignées par
   // « A. B. », « B. C. »… (voir `anonymat.js`). Ailleurs, ou pour une pièce qui
   // ne s'y prête pas, `anonymiserDocument` ne renvoie rien et le document part
@@ -1750,7 +1750,7 @@ async function runExport(kind, el) {
       // Une sortie anonyme se dit : c'est ce qui distingue le fichier de celui
       // qu'on aurait obtenu sans la case, et ce qui prévient qu'il ne vaut pas
       // comme expédition.
-      ui.toast(`${label} anonyme exporté : ${result.name} (${formatBytes(result.bytes)}). Les personnes du `
+      ui.toast(`${label} anonymisé exporté : ${result.name} (${formatBytes(result.bytes)}). Les personnes du `
         + "dossier y sont désignées par A. B., B. C.…");
     } else {
       ui.toast(`${label} exporté : ${result.name} (${formatBytes(result.bytes)}).`);

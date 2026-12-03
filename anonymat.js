@@ -1,4 +1,4 @@
-// Export anonyme d'une décision définitive.
+// Export anonyme d'une décision.
 //
 // Une décision disciplinaire se publie : la loi impose parfois la publicité de
 // la sanction, et une décision est communiquée, citée, annexée à un rapport.
@@ -24,20 +24,19 @@
 // Un nom qui reparaît plus loin retrouve la sienne — c'est la même personne.
 
 import { Context, affairesDeJonction, decisionDefinitive, jonctionDe } from "./formulas.js";
-import { FORMAT_DECISION, NATURE_INTERLOCUTOIRE } from "./schema.js";
+import { FORMAT_DECISION } from "./schema.js";
 
 /* ------------------------------------------------------------------ */
 /* Décision anonymisable                                               */
 /* ------------------------------------------------------------------ */
 
 /**
- * La décision **définitive** que rédige un document, ou `null`.
+ * La décision que rédige un document, ou `null`.
  *
- * Seules les décisions définitives s'anonymisent : ce sont elles qui tranchent
- * le fond, se publient et se citent. Un acte préparatoire — ordonnance,
- * décision avant dire droit — ne règle que la marche de l'instance et n'appelle
- * pas de version anonyme. Un document d'un autre format qu'une décision
- * (`Courrier`, `Rapport`…) n'en appelle pas davantage.
+ * Toute décision s'anonymise — définitive ou avant dire droit : l'une se
+ * publie, l'autre circule, et le nom des personnes du dossier n'a pas à suivre
+ * l'une plus que l'autre. Un document d'un autre format qu'une décision
+ * (`Courrier`, `Rapport`…) n'en appelle pas.
  */
 export function decisionAnonymisable(db, doc) {
   const ctx = new Context(db);
@@ -51,7 +50,7 @@ export function decisionAnonymisable(db, doc) {
   let decision = doc.Decision_liee ? ctx.byId("Decisions", doc.Decision_liee) : null;
   if (!decision && ctx.v("Trames", trame, "Decision_definitive")) decision = decisionDefinitive(ctx, affaire);
   if (!decision) return null;
-  return String(decision.Nature || "") === NATURE_INTERLOCUTOIRE ? null : decision;
+  return decision;
 }
 
 /* ------------------------------------------------------------------ */

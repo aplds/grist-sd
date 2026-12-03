@@ -470,16 +470,14 @@ export function documentEditor(store, state, doc) {
   // un renvoi à la décision définitive ferait dire à celle-ci le texte d'un
   // autre acte.
   const decideDefinitive = Boolean(template && ctx.v("Trames", template, "Decision_definitive"));
-  // La décision que rédige cette pièce, quand c'en est une : seule une décision
-  // **définitive** peut s'exporter sous forme anonyme (voir `anonymat.js`). Un
-  // acte préparatoire — ordonnance, décision avant dire droit — ne se publie pas
-  // comme un jugement, et n'appelle donc pas de version anonyme.
+  // La décision que rédige cette pièce, quand c'en est une : toute décision
+  // peut s'exporter sous forme anonyme (voir `anonymat.js`).
   const decisionRedigee = estDecision
     ? (doc.Decision_liee
       ? ctx.byId("Decisions", doc.Decision_liee)
       : (decideDefinitive && affaire ? decisionDefinitiveDe(ctx, affaire) : null))
     : null;
-  const anonymisable = Boolean(decisionRedigee) && String(decisionRedigee.Nature || "") !== NATURE_INTERLOCUTOIRE;
+  const anonymisable = Boolean(decisionRedigee);
   const decisionsAffaire = affaire ? ctx.children("Decisions", affaire) : [];
   const decisionTriees = (rows) => sortRecords(rows, (x) => String(x.Date_du_delibere || x.Date_de_notification || ""), "desc");
   const decisionsCompatibles = !estDecision ? [] : decisionTriees(

@@ -468,7 +468,7 @@ export function exportStatus() {
 }
 
 /**
- * L'option d'export anonyme d'une décision définitive : la version où les
+ * L'option d'export anonyme d'une décision : la version où les
  * personnes du dossier — mis en cause, victimes, témoins — sont désignées par
  * « A. B. », « B. C. »… dans l'ordre où elles paraissent, quand les membres de
  * la formation et le secrétaire gardent leur nom (voir `anonymat.js`).
@@ -482,7 +482,7 @@ function optionAnonyme() {
   return `
   <div class="fr-checkbox-group app-check app-export__anonyme">
     <input type="checkbox" id="exportAnonyme" data-export-anonyme aria-describedby="exportAnonyme-desc">
-    <label class="fr-label" for="exportAnonyme">Export anonyme</label>
+    <label class="fr-label" for="exportAnonyme">Export anonymisé</label>
     <p class="fr-hint-text app-desc" id="exportAnonyme-desc">Remplace le nom des personnes du dossier — mis en cause, victimes,
       témoins — par A. B., B. C.… dans l'ordre où elles paraissent dans le document. Les membres de la
       formation et le secrétaire gardent leur nom. L'aperçu, lui, montre toujours la version complète :
@@ -499,8 +499,8 @@ function optionAnonyme() {
  * Les trois exports portent `data-export`, ce qui permet de les désactiver
  * ensemble pendant la préparation du fichier.
  *
- * `anonymisable` n'est posé que sur une **décision définitive** : c'est elle
- * seule qui peut s'exporter sous forme anonyme.
+ * `anonymisable` est posé sur toute **décision** — définitive ou avant dire
+ * droit : chacune peut s'exporter sous forme anonymisée.
  */
 export function exportBar(opts = {}) {
   return `
