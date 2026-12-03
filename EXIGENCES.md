@@ -59,7 +59,7 @@ de l'outil ne peut être ni établie ni contestée.
 | EX-021 | Programmer auteur et destinataire sur la trame, signataire au plus près | `#documents` | Livré | SPEC § 8.12 |
 | EX-022 | Distinguer format, auteur et destinataire | `#reglages/types` | Livré | SPEC § 8.13 |
 | EX-023 | Rendre un acte : ordonnance (ORDONNE) ou décision (DÉCIDE) | `#documents` | Livré | SPEC § 8.15 |
-| EX-024 | Publier une décision définitive **anonymisée** | `#documents` | Livré | SPEC § 8.18 |
+| EX-024 | Publier une décision **anonymisée** (définitive ou avant dire droit) | `#documents` | Livré | SPEC § 8.18 |
 | EX-025 | Imprimer et exporter en PDF, Word, OpenDocument | `#documents` | Livré | fumée + tests |
 | EX-026 | Exporter les listes visibles en CSV et Excel | listes | Livré | SPEC § 8.11, harnais |
 | EX-027 | Rendre un rapport d'activité (chiffres, graphiques, tableaux) | `#tableau-de-bord/rapport` | Livré | fumée |
@@ -152,7 +152,7 @@ vérification sur l'environnement de recette, puis de production.
 | R-02 | Les délais calculés sont ceux de la section | échéance d'instruction, prescription | | |
 | R-03 | Les exports de listes suivent l'écran | recherche, filtres et tri compris | | |
 | R-04 | Un document se rend en une seule feuille | en-tête, corps, signature, pied | | |
-| R-05 | L'anonymisation d'une décision définitive | aucun nom du dossier ne subsiste | | |
+| R-05 | L'anonymisation d'une décision | aucun nom du dossier ne subsiste | | |
 | R-06 | Les contenus livrés sont à jour | avis « contenus plus récents » traité | | |
 | R-07 | Le mode session et le verrouillage fonctionnent | rien ne reste sur le poste | | |
 | R-08 | La déclaration d'accessibilité est publiée et joignable | depuis l'Aide et le pied de page | | |

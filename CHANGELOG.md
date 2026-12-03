@@ -20,6 +20,17 @@ rapporter un incident à un changement.
 - Chaque livraison est **vérifiée avant d'être publiée** : vérification de la
   syntaxe de tous les modules, puis tests — voir `tests/README.md`.
 
+## [2.3.0] — 2026-12-03
+
+L'export anonymisé s'étend à **toute décision** : la case « Export anonymisé »
+de la barre d'export apparaissait seulement sur les décisions définitives ;
+une décision avant dire droit l'offre désormais aussi, une ordonnance toujours
+pas. Le libellé passe de « Export anonyme » à « Export anonymisé », et le nom
+des fichiers exportés porte la mention « anonymisé ». L'anonymisation travaille
+toujours sur le document rendu, à l'export seulement : ni le texte saisi, ni la
+base, ne sont écrits. Trois cas d'invariants couvrent la décision
+interlocutoire, le refus des autres formats et l'intégrité du texte d'origine.
+
 ## [2.2.17] — 2026-10-01
 
 En widget Grist, une modification de feuille de style faite juste avant un

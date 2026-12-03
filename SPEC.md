@@ -734,10 +734,10 @@ non-régression dans le code.
    `computeDocumentParts` (render.js) la rend telle quelle : le document reste
    juste, et suit alors sa propre feuille plutôt que celle de sa trame.
 
-18. **Une décision définitive peut se publier sans ses noms.** Une décision
+18. **Une décision peut se publier sans ses noms.** Une décision
    disciplinaire se communique, se cite, s'annexe — et les personnes du dossier
-   n'ont pas à suivre la décision partout. La barre d'export d'une décision
-   **définitive** porte donc une case **« Export anonyme »** : cochée, les trois
+   n'ont pas à suivre la décision partout. La barre d'export de toute décision
+   porte donc une case **« Export anonymisé »** : cochée, les trois
    fichiers (PDF, Word, OpenDocument) désignent le mis en cause, les victimes et
    les témoins par « A. B. », « B. C. », « C. D. »… **dans l'ordre où ces
    personnes paraissent dans le document** (`anonymat.js`). Ce qui est effacé,
@@ -745,13 +745,14 @@ non-régression dans le code.
    l'affaire, celles des affaires jointes, et les personnes impliquées
    (victimes, témoins, défenseurs, représentants) ; les **membres de la
    formation** et le **secrétaire** gardent leur nom, sans quoi la décision ne
-   se lirait plus. Seules les décisions **définitives** offrent l'option : un
-   acte qui règle la marche de l'instance — ordonnance, décision avant dire
-   droit — ne se publie pas comme un jugement. L'anonymisation se fait sur le
+   se lirait plus. Toute décision offre l'option, définitive ou avant dire
+   droit : l'une se publie, l'autre circule, et le nom des personnes du dossier
+   n'a pas à suivre l'une plus que l'autre. Une ordonnance, qui règle la marche
+   de l'instance sans trancher le fond, ne l'offre pas. L'anonymisation se fait sur le
    **document rendu**, à l'export, et non dans le texte : c'est le seul endroit
    où l'on voit tout ce qui sera écrit, et donc le seul où l'on peut garantir
    qu'aucun nom ne subsiste. Le nom du mis en cause ne figure pas non plus dans
-   le nom du fichier, qui porte la mention « anonyme ».
+   le nom du fichier, qui porte la mention « anonymisé ».
 
    L'espace de rédaction d'une **trame** (`#reglages/trames/<id>`) suit la même
    règle : la feuille de style de son format et le texte de la trame s'y

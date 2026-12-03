@@ -588,10 +588,9 @@ function atelier(store, state, decision, doc, considerants) {
   const section = affaire?.Section ? store.byId("Sections_disciplinaires", affaire.Section) : null;
   const template = doc.Template ? store.byId("Trames", doc.Template) : null;
   const corps = documentBody(doc, template);
-  // Seule une décision **définitive** peut s'exporter sous forme anonyme : un
-  // acte qui règle la marche de l'instance ne se publie pas comme un jugement
-  // (voir `anonymat.js`).
-  const anonymisable = natureDeLaDecision(decision) !== NATURE_INTERLOCUTOIRE;
+  // Toute décision s'exporte sous forme anonyme, définitive ou avant dire
+  // droit (voir `anonymat.js`).
+  const anonymisable = true;
   const propre = String(doc.Contenu ?? "").trim().length > 0
     || String(doc.Feuille_de_style ?? "").trim().length > 0;
   const catalog = trameCatalog(store.db, doc);
