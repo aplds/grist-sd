@@ -842,7 +842,10 @@ function documentModal() {
             <option value="">— Choisir une trame —</option>
             ${trames.map((t) => `<option value="${t.id}" ${Number(d.Template) === t.id ? "selected" : ""}>${esc(String(state.ctx?.v("Trames", t, "Nom_complet") || t.Nom || `#${t.id}`))}</option>`).join("")}
           </select>
-          <p class="fr-hint-text app-desc" id="docTrame-desc">${affaire ? "Trames correspondant au public de la section." : "Choisissez d'abord une affaire pour filtrer les trames."}</p>
+          <p class="fr-hint-text app-desc" id="docTrame-desc">${affaire
+            ? (trames.length ? "Trames correspondant au public de la section."
+              : "Aucune trame ne correspond au public, à la tutelle ni au type de cette section : vérifiez la fiche de la section (Réglages › Sections) ou les filtres des trames (Réglages › Trames).")
+            : "Choisissez d'abord une affaire pour filtrer les trames."}</p>
           ${redacteurs}
         </div>
       </div>
@@ -2859,19 +2862,19 @@ const ACTIONS = {
   "add-parametre": () => addAndSelect("Parametres", { Nom: "Nouveau paramètre", Categorie: "Délais" }),
   "add-personne": () => addAndSelect("Personnes", { Type: "Usager" }),
 
-  // Un document créé s'ouvre dans sa propre sous-vue : c'est là qu'il se
-  // rédige, et c'est de là qu'on choisit sa trame — le seul endroit où le
-  // document se complète vraiment.
+  // Créer un document, c'est d'abord choisir sa trame : le formulaire de
+  // création l'impose (submitDocument refuse une pièce sans trame), et un
+  // document né sans trame se lit « à composer » sans dire pourquoi. Le bouton
+  // ouvre donc le même formulaire que la page « Documents », l'affaire déjà
+  // choisie : du dossier d'une affaire, elle est la sienne ; du panneau des
+  // dossiers vides, celle que le bouton désigne.
   "add-document": (el) => {
     // L'affaire peut venir du bouton (dossier de la page « Documents ») ou de
     // la sélection courante (onglet « Documents » d'une affaire).
     const affaire = Number(el?.dataset?.affaire) || state.sel.Affaires;
     if (!affaire) return;
-    const row = store.addRow("Generateur", { Affaire: Number(affaire), Date: todayIso() });
-    if (!row) return;
-    state.sel.Generateur = row.id;
-    persistPrefs();
-    navTo(`documents/${row.id}`);
+    state.draft.document = { Affaire: Number(affaire), Template: "", Date: todayIso() };
+    openModal("document");
   },
 
   /* Outils de l'espace de rédaction d'un document : les paramètres et les
