@@ -18,8 +18,8 @@
 // du journal de diagnostic, afin qu'un incident puisse être rapporté à une
 // livraison précise.
 
-export const VERSION = "2.3.0";
-export const VERSION_DATE = "2026-12-03";
+export const VERSION = "2.3.1";
+export const VERSION_DATE = "2026-12-04";
 
 /**
  * Empreinte des contenus livrés. À incrémenter dès qu'une trame, un format,

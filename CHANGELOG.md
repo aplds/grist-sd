@@ -20,6 +20,18 @@ rapporter un incident à un changement.
 - Chaque livraison est **vérifiée avant d'être publiée** : vérification de la
   syntaxe de tous les modules, puis tests — voir `tests/README.md`.
 
+## [2.3.1] — 2026-12-04
+
+Le bouton « Nouveau document » de l'onglet Documents d'une affaire créait une
+pièce sans trame, qui s'ouvrait « à composer » sans dire pourquoi. Il ouvre
+désormais le **formulaire de création**, l'affaire déjà choisie — le même que
+celui de la page « Documents » — car `submitDocument` refuse une pièce sans
+trame : le choix se fait donc là où il se présente : à la création. Le bouton se lit
+en outre **au-dessus** de la liste des pièces, et le formulaire comme
+l'éditeur disent désormais, le cas échéant, qu'aucune trame ne correspond au
+public, à la tutelle ni au type de la section — en disant où regarder (la fiche de
+la section, les filtres des trames) — au lieu d'un choix vide.
+
 ## [2.3.0] — 2026-12-03
 
 L'export anonymisé s'étend à **toute décision** : la case « Export anonymisé »

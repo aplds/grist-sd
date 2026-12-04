@@ -151,11 +151,15 @@ export function documentsList(store, state, docs, opts = {}) {
       }).join("")
     : emptyState(opts.vide || "Aucun document.", { iconName: "printer-line" });
 
+  // Les actions de la liste (créer une pièce, exporter) se lisent avant la
+  // liste : un dossier se crée d'abord, se parcourt ensuite. Le bouton
+  // « Nouveau document » ne se cherche pas sous les pièces qu'il est venu
+  // produire.
   return panel("Documents de l'affaire", `
+    ${opts.actions ? `<div class="fr-mb-2w">${opts.actions}</div>` : ""}
     ${opts.hint ? `<p class="fr-text--sm fr-text-mention--grey fr-mb-2w">${esc(opts.hint)}</p>` : ""}
     ${opts.filters || ""}
     <div class="app-list" data-scroll="documentList">${body}</div>
-    ${opts.actions ? `<div class="fr-mt-2w">${opts.actions}</div>` : ""}
   `, { iconName: "printer-line" });
 }
 
@@ -345,7 +349,7 @@ export function documentEditor(store, state, doc) {
         <option value="">— Choisir une trame —</option>
         ${templates.map((t) => `<option value="${t.id}" ${Number(doc.Template) === t.id ? "selected" : ""}>${esc(str(ctx.v("Trames", t, "Nom_complet")))}</option>`).join("")}
       </select>
-      <p class="fr-hint-text app-desc" id="docTemplate-desc">Les trames proposées correspondent au public de la section${section ? ` « ${esc(str(section.Public))} »` : ""}.</p>
+      <p class="fr-hint-text app-desc" id="docTemplate-desc">${templates.length ? `Les trames proposées correspondent au public de la section${section ? ` « ${esc(str(section.Public))} »` : ""}.` : "Aucune trame ne correspond au public, à la tutelle ni au type de cette section : vérifiez la fiche de la section (Réglages › Sections) ou les filtres des trames (Réglages › Trames)."}</p>
     </div>`;
 
   /* --- Auteur et destinataire, programmés sur la trame ------------------ */
