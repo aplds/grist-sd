@@ -61,5 +61,21 @@
 </noscript>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.3/dist/dsfr/dsfr.module.min.js" integrity="sha384-Cw5CS2Fvr/DGphoVDgLsI2KeLYMzyATr8PRwDeI+zalFEZ0G8Ig7ZLg8CsMUQW5W" crossorigin="anonymous"></script>
 <script type="module" src="./app.js"></script>
+<script>
+  /* Filet de sécurité : un navigateur qui ne parvient pas à charger les
+     modules de l’application — réseau coupé, CDN injoignable, cache en
+     défaut — laisse la coquille vide : un écran blanc, sans un mot.
+     Douze secondes après la fin du chargement de la page, un message
+     honnête remplace ce silence. Si l’application démarre entre-temps,
+     elle réécrit la coquille et le message disparaît de lui-même. */
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      var app = document.getElementById("app");
+      if (app && !app.innerHTML.trim()) {
+        app.innerHTML = '<div class="fr-container fr-my-4w"><div class="fr-alert fr-alert--warning"><p class="fr-alert__title">Chargement impossible</p><p>Les éléments de l’application n’ont pas pu être chargés. Rechargez la page (touche F5) ; si le problème persiste, vérifiez la connexion réseau.</p></div></div>';
+      }
+    }, 12000);
+  });
+</script>
 </body>
 </html>
