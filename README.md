@@ -1,5 +1,8 @@
 # Gestion des sections disciplinaires
 
+> **Dépôt gelé** (16/12/2026) : l'outil vivant est désormais **grist-sd-agri** (https://github.com/aplds/grist-sd-agri), resserré à l'enseignement supérieur agricole public (R.812-24 du code rural et de la pêche maritime). Ce dépôt garde la version générique ESR, à titre d'ancêtre et de référence : les évolutions s'y arrêtent. Le dernier état livré est la version 2.3.2 (tag `v2.3.2`).
+
+
 Application web autonome (HTML + CSS + JavaScript, **sans étape de compilation**)
 qui remplace l'outil Grist « Gestion des sections disciplinaires » : suivi des
 affaires, composition des formations, séances, décisions, recours et génération
